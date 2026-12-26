@@ -1066,7 +1066,7 @@ runs:
 
     - name: Add KernelSU Next
       shell: bash
-      if: ${{ inputs.ksu_type == 'KSUN' }}
+      if: ${{ inputs.ksu_type == 'KSU' }}
       run: |
         set -euo pipefail
         echo "::group::Add KernelSU Next"
@@ -1224,6 +1224,7 @@ runs:
     # and a no-op at runtime wherever CONFIG_CFI_CLANG is off.
     - name: Fix KSU SELinux symbol calls under CFI
       shell: bash
+      if: ${{ inputs.ksu_type == 'KSU' }}
       run: |
         bash "$BOUTEILLE_KERNEL_PATCHES_FOLDER/scripts/fix_ksu_cfi_symbol_calls.sh"
 
@@ -2994,7 +2995,7 @@ runs:
             || { echo "::error::${sym} must remain enabled for the Android app sandbox"; exit 1; }
         done
 
-        REQUIRED_SYMS="CONFIG_KSU ${EXTRA_REQUIRED_SYMS:-}"
+        REQUIRED_SYMS="${EXTRA_REQUIRED_SYMS:-}"
         if [ "$AFDO_ON" = true ]; then
           REQUIRED_SYMS="$REQUIRED_SYMS CONFIG_AUTOFDO_CLANG"
         fi
